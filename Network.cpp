@@ -146,6 +146,29 @@ bool Network::load(const std::string& fileName) {
 //   - Use Queue<int>. enqueue(new int(v)). Every pointer you dequeue, you delete.
 //   - Visit neighbors in the order neighbors() gives them.
 void Network::bfs(int start, int* parent, int* dist) const {
+    int vrts = graph_.numVertices();
+    for (int v = 0; v < vrts; v++) {
+        parent[v] = -1;
+        dist[v] = -1;
+    }
+    Queue<int> que;
+    dist[start] = 0;
+    que.enqueue(new int(start));
+    while (!que.isEmpty()) {
+        int* curr = que.dequeue();
+        int v = *curr;
+        delete curr;
+        Node<int>* neigh = graph_.neighbors(v);
+        while (neigh != nullptr) {
+            int w = *neigh->data;
+            if (dist[w] == -1) {
+                dist[w] = dist[v] + 1;
+                parent[w] = v;
+                que.enqueue(new int(w));
+            }
+            neigh = neigh-> next;
+        }
+    }
 }
 
 // TODO 10: print how a and b are connected.
@@ -160,6 +183,50 @@ void Network::bfs(int start, int* parent, int* dist) const {
 //       Path: <a> -> <name> -> ... -> <b>
 //   Hint: parent[] walks the path BACKWARD, from b to a.
 void Network::degreesOfSeparation(const std::string& a, const std::string& b) const {
+    int start = indexOf(a);
+    if (start == -1) {
+        std::cout << "Error: " << a << " is not in the network." << std::endl;
+        return;
+    }
+    int end = indexOf(b);
+    if (end == -1) {
+        std::cout << "Error: " << b << " is not in the network." << std::endl;
+        return;
+    }
+    if (start == end) {
+        std::cout << "That is the same person." << std::endl;
+        return;
+    }
+    int vrts = graph_.numVertices();
+    int* parent = new int[vrts];
+    int *dist = new int[vrts];
+    bfs(start, parent, dist);
+    if (dist[end] == -1) {
+        std::cout << "Error: " << a << " and " << b << "are not conncted." << std::endl;
+        delete [] dist;
+        delete [] parent;
+        return;
+    }
+    std::cout << "Degrees of separation: " << dist[end] << std::endl;
+    int * path = new int[vrts];
+    int length = 0;
+    int i = end;
+    while (i != -1) {
+        path[length] = i;
+        length++;
+        i = parent[i];
+    }
+    std::cout << "Path: ";
+    for (int i = end - 1; i >= 0; i--) {
+        std::cout << *people_[path[i]];
+        if (i > 0) {
+            std::cout << " --> ";
+        }
+    }
+    std::cout << std::endl;
+    delete [] path;
+    delete [] parent;
+    delete [] dist;
 }
 
 // TODO 11: suggest new friends for name: friends of friends who are not
