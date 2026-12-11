@@ -218,7 +218,7 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
     }
     std::cout << "Path: ";
     for (int v = length - 1; v >= 0; v--) {
-        std::cout << *people_[path[v]];
+        std::cout << people_[path[v]]->getName();
         if (v > 0) {
             std::cout << " -> ";
         }
@@ -268,7 +268,7 @@ void Network::suggestFriends(const std::string& name) const {
     bool found = false;
     for (int v = 0; v < vrts; v++) {
         if (mutual[v] > 0) {
-            std::cout << "  " << *people_[v] << " (" << mutual[v] << " mutual)" << std::endl;
+            std::cout << "  " << people_[v]->getName() << " (" << mutual[v] << " mutual)" << std::endl;
             found = true;
         }
     }
@@ -331,7 +331,7 @@ void Network::friendGroups() const {
                 if (!first) {
                     std::cout << ", ";
                 }
-                std::cout << *people_[v];
+                std::cout << people_[v]->getName();
                 first = false;
             }
         }
