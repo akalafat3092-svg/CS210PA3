@@ -202,7 +202,7 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
     int *dist = new int[vrts];
     bfs(start, parent, dist);
     if (dist[end] == -1) {
-        std::cout << a << " and " << b << "are not connected." << std::endl;
+        std::cout << a << " and " << b << " are not connected." << std::endl;
         delete [] dist;
         delete [] parent;
         return;

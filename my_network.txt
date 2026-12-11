@@ -1,1 +1,31 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+PERSON Jonathan The most honorable
+PERSON Joseph Witty and charming
+PERSON Jotaro Everything is a pain
+PERSON Josuke Can fix anything but himself
+PERSON Giorno Wants to join a gang and be a star
+PERSON Jolyne Loves string cheese too much
+PERSON Johnny Amazing jockey until paralysis
+PERSON Jodio Do not ask his occupation
+PERSON Gappy Forgets a lot of things
+PERSON Dio Wishes he could stop time
+PERSON Diego Dinosaur enthusiast through and through
+PERSON Gyro Shining golden teeth and will spin you
+PERSON Caesar Italian fighter with a soft spot for bubbles
+PERSON Kakyoin Frequents at the local clocktower
+PERSON Polnareff Owner of a dignified theme park
+
+FRIENDS Polnareff Kakyoin
+FRIENDS Polnareff Joseph
+FRIENDS Polnareff Jotaro
+FRIENDS Polnareff Giorno
+FRIENDS Polnareff Dio
+FRIENDS Caesar Gyro
+FRIENDS Caesar Joseph
+FRIENDS Caesar Jonathan
+FRIENDS Caesar Diego
+FRIENDS Caesar Dio
+FRIENDS Johnny Gyro
+FRIENDS Johnny Jotaro
+FRIENDS Johnny Gappy
+FRIENDS Johnny Polnareff
+FRIENDS Johnny Diego
