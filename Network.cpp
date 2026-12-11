@@ -202,7 +202,7 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
     int *dist = new int[vrts];
     bfs(start, parent, dist);
     if (dist[end] == -1) {
-        std::cout << "Error: " << a << " and " << b << "are not conncted." << std::endl;
+        std::cout << a << " and " << b << "are not connected." << std::endl;
         delete [] dist;
         delete [] parent;
         return;
@@ -217,10 +217,10 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
         i = parent[i];
     }
     std::cout << "Path: ";
-    for (int i = end - 1; i >= 0; i--) {
-        std::cout << *people_[path[i]];
-        if (i > 0) {
-            std::cout << " --> ";
+    for (int v = length - 1; v >= 0; v--) {
+        std::cout << *people_[path[v]];
+        if (v > 0) {
+            std::cout << " -> ";
         }
     }
     std::cout << std::endl;
@@ -241,6 +241,41 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
 //     If there are none, print:
 //         (none)
 void Network::suggestFriends(const std::string& name) const {
+    int start = indexOf(name);
+    if (start == -1) {
+        std::cout << "Error: " << name << " is not in the network." << std::endl;
+        return;
+    }
+    int vrts = graph_.numVertices();
+    int * mutual = new int[vrts];
+    for (int v = 0; v < vrts; v++) {
+        mutual[v] = 0;
+    }
+    Node<int>* friendNode = graph_.neighbors(start);
+    while (friendNode != nullptr) {
+        int friendnum = *friendNode->data;
+        Node<int>* candidateNode = graph_.neighbors(friendnum);
+        while (candidateNode != nullptr) {
+            int candidate = *candidateNode->data;
+            if (candidate != start && !graph_.hasEdge(start, candidate)) {
+                mutual[candidate]++;
+            }
+            candidateNode = candidateNode->next;
+        }
+        friendNode = friendNode -> next;
+    }
+    std::cout << "Friend suggestions for " << name << ":" << std::endl;
+    bool found = false;
+    for (int v = 0; v < vrts; v++) {
+        if (mutual[v] > 0) {
+            std::cout << "  " << *people_[v] << " (" << mutual[v] << " mutual)" << std::endl;
+            found = true;
+        }
+    }
+    if (!found ) {
+        std::cout << "  (none)" << std::endl;
+    }
+    delete [] mutual;
 }
 
 // ===================== GROUPS =====================
@@ -249,6 +284,15 @@ void Network::suggestFriends(const std::string& name) const {
 //   - Must be recursive.
 //   - group[w] is 0 if w has not been given a group yet.
 void Network::markGroup(int v, int* group, int groupNumber) const {
+    group[v] = groupNumber;
+    Node<int>* neigh = graph_.neighbors(v);
+    while (neigh != nullptr) {
+        int w = *neigh->data;
+        if (group[w] == 0) {
+            markGroup(w, group, groupNumber);
+        }
+        neigh = neigh-> next;
+    }
 }
 
 // TODO 13: print every friend group.
@@ -260,6 +304,40 @@ void Network::markGroup(int v, int* group, int groupNumber) const {
 //       Group <g> (<size>): <name>, <name>, ...
 //     with names in vertex order.
 void Network::friendGroups() const {
+    int vrts = graph_.numVertices();
+    int* group = new int[vrts];
+    for (int v = 0; v < vrts; v++) {
+        group[v] = 0;
+    }
+    int c = 0;
+    for (int v = 0; v < vrts; v++) {
+        if (group[v] == 0) {
+            c++;
+            markGroup(v, group, c);
+        }
+    }
+    std::cout << "Friend groups: " << c << std::endl;
+    for (int i = 0; i < c; i++) {
+        int size = 0;
+        for (int v = 0; v < vrts; v++) {
+            if (group[v] == i+1) {
+                size++;
+            }
+        }
+        std::cout << "Group " << i+1 << " (" << size << "): ";
+        bool first = true;
+        for (int v = 0; v < vrts; v++) {
+            if (group[v] == i + 1) {
+                if (!first) {
+                    std::cout << ", ";
+                }
+                std::cout << *people_[v];
+                first = false;
+            }
+        }
+        std::cout << std::endl;
+    }
+    delete [] group;
 }
 
 // ===================== STATS =====================
