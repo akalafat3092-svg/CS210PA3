@@ -31,3 +31,45 @@ They're both pointer arrays that use dynamic memory that's their similarity and 
    on it. What did the program tell you that you did not expect?
 
 My network is full of characters from JoJo's Bizarre Adventure and it forms 4 different friend groups of 12, 1, 1, and 1 people in each group. I didn't expect my network to work off the bat because I kind of just threw them together but when I ran the program and checked the friendships, groups, and suggestions it fit all the criteria so I was happy.
+
+HASH REPORT:
+sdsu network:
+
+Names: 17
+Buckets: 29
+Load factor: 0.586207
+Bucket 2: ## Dani Ivan
+Bucket 5: ## Ben Eli
+Bucket 6: # Gus
+Bucket 7: # Omar
+Bucket 11: # Kai
+Bucket 15: ## Hana Priya
+Bucket 16: ### Fatima Jade Nia
+Bucket 17: ## Ava Milo
+Bucket 21: # Luz
+Bucket 26: # Cruz
+Bucket 27: # Quinn
+Longest chain: 3
+
+my network:
+
+Names: 15
+Buckets: 29
+Load factor: 0.517241
+Bucket 0: ## Jolyne Caesar
+Bucket 1: # Jodio
+Bucket 2: # Polnareff
+Bucket 5: # Diego
+Bucket 6: # Jotaro
+Bucket 7: # Kakyoin
+Bucket 8: # Johnny
+Bucket 11: # Jonathan
+Bucket 17: # Joseph
+Bucket 20: # Josuke
+Bucket 23: # Dio
+Bucket 24: # Giorno
+Bucket 26: # Gappy
+Bucket 28: # Gyro
+Longest chain: 2
+
+Experiment: Did not finish :(
